@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero move and a repeated move lie outside the source domain. The smaller move may be one and the larger move may be two.",
+      "clause": "moves",
+      "conclusion": "The comparison ranges over the payoff pairs from the same two-element move set and the same heap in both conventions.",
+      "definitions": "A legal subtraction size is a positive whole number of stones. Two strictly ordered sizes represent the two-element set uniquely.",
+      "dependencies": "The move domain uses natural numbers and their strict order. Section One gives positive integer moves and Figure One specifies their strict order.",
+      "hypotheses": "The smaller move is positive and strictly below the larger move. This forces the larger move to be positive and the two moves to be distinct.",
+      "nonvacuity": "The positive moves one and two form an eligible set, with one as the ratio parameter.",
+      "quantifiers": "Every pair of natural-number moves enters the implication, with the larger and smaller positions fixed by their strict order.",
+      "scope_and_credit": "Bhagat, Kulkarni, Larsson and Murali state this two-action setting in Section Four. Their Conjecture Four ranges over arbitrary subtraction sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameter zero is excluded by the denominator. Parameter one gives the balanced case where the larger move is twice the smaller move.",
+      "clause": "ratio",
+      "conclusion": "The ratio serves as a premise for the equality of the two outcomes across all heaps of the selected ruleset.",
+      "definitions": "The ratio uses the larger move over the smaller move and the successor of the parameter over the parameter itself.",
+      "dependencies": "Natural-number products express the rational equality because the two factors used as denominators are positive integers.",
+      "hypotheses": "Both denominators are positive. Cross multiplication is reversible and equates the larger move times the parameter with the smaller move times its successor.",
+      "nonvacuity": "Moves two and three with parameter two satisfy the ratio in the strictly non-dominant regime.",
+      "quantifiers": "There is a positive natural-number parameter for the given move pair. The parameter is selected before quantifying over the heap sizes.",
+      "scope_and_credit": "The authors impose the ratio in Conjecture Eleven. Their Proposition Ten covers its parameter-one boundary, and Conjecture Twelve treats an excluded family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty heap is terminal. A heap equal to either move permits that move and its residual heap is zero.",
+      "clause": "legality-and-terminal",
+      "conclusion": "Below the smaller move the outcome is the zero pair. Between the two thresholds only the smaller move can be chosen.",
+      "definitions": "A legal move is one of the two designated sizes and is at most the current heap. With zero legal moves both remaining payoffs are zero.",
+      "dependencies": "The candidate expressions are used at legal indices, where subtraction on natural numbers agrees with the ordinary difference.",
+      "hypotheses": "The order and positivity of the moves give three exhaustive cases with zero, one or two legal moves.",
+      "nonvacuity": "For moves one and two, heaps zero, one and two respectively have zero, one and two legal moves.",
+      "quantifiers": "At each recursively visited heap of either convention, legality is tested against each of the two fixed moves.",
+      "scope_and_credit": "The legality and zero-payoff rules are those of Section One and Definition Two on pages four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A move that empties the heap reads the terminal zero pair, yielding the removed stones for the mover and zero for the other player.",
+      "clause": "role-exchange",
+      "conclusion": "The candidate puts the current mover’s remaining payoff first and the other player’s remaining payoff second.",
+      "definitions": "The smaller-heap pair lists the next mover first, so adding the removed stones to its second coordinate and swapping positions gives the present pair.",
+      "dependencies": "Natural-number recursion grows the array by one entry per heap. The default for the smaller-heap lookup is unreachable on legal branches.",
+      "hypotheses": "Every legal move is positive and no larger than the current heap. Consequently its residual heap has an earlier table entry.",
+      "nonvacuity": "For moves one and two, the legal move of size one at heap one leaves heap zero and has a well-defined candidate pair.",
+      "quantifiers": "For each convention and each legal candidate, the smaller heap is considered with the next player to move.",
+      "scope_and_credit": "Definition Two uses the dual convention for the next mover, and both symmetric conventions in Conjecture Eleven are fixed by that dual.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When both candidates have the same payoff pair, both extrema recover that pair even if either move is available as a strategy.",
+      "clause": "tie-breaking",
+      "conclusion": "The larger first coordinate is selected whenever they differ. On equality the chosen second coordinate is the stipulated maximum or minimum.",
+      "definitions": "Friendly tie-breaking chooses the larger opposing payoff among own-payoff maximizers. Antagonistic tie-breaking chooses the smaller opposing payoff.",
+      "dependencies": "The Boolean tracks a common convention throughout a run. Its true value selects friendly and its false value selects antagonistic.",
+      "hypotheses": "The second coordinate becomes relevant only when the candidate first coordinates agree. With one legal move the candidate is forced.",
+      "nonvacuity": "The eligible moves one and two allow both candidates to be considered at heap two, so the two-candidate priority rules have a defined domain.",
+      "quantifiers": "When both moves are legal, both candidates are compared in each symmetric convention at that heap.",
+      "scope_and_credit": "Definition Two and the surrounding discussion supply the tie rule and its fixed application to every subgame for the two symmetric profiles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal heap domain includes zero, terminal heaps, and every heap at which one or both moves are legal.",
+      "clause": "all-heap-pair-equality",
+      "conclusion": "The true and false Boolean evaluations must produce exactly the same pair. This asserts equality of the first and second coordinates.",
+      "definitions": "Each call to the outcome function returns an ordered pair, with the same ruleset and heap supplied for the two symmetric profiles.",
+      "dependencies": "The assertion uses ordinary equality of natural-number pairs and the same finite backward recurrence on both sides.",
+      "hypotheses": "The equality applies throughout the original two-action ratio family with the same positivity and ordering hypotheses.",
+      "nonvacuity": "The ruleset with moves two and three and ratio parameter two satisfies the hypotheses for every natural-number heap.",
+      "quantifiers": "The heap is universally quantified over all natural numbers after the fixed two moves and the positive ratio premise.",
+      "scope_and_credit": "The full statement is the authors’ Conjecture Eleven. Proposition Ten establishes its parameter-one case and Theorem Three supplies a weak comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f76f746afbe7e20abfa72216f95191e3c2ad3e5131b98f537b197301743f00e",
+  "repository": "lean4human/L4H-20261211-061546-DEFA-EqualTieBreakingOutcomesForConsecutiveRatioSubtractionMoves",
+  "reviewer_operation": "site-review-bkbTpC-KWYVv6J3cRj26ZYZ7o0u75ZI91Q4H5wuDyfw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One fixes the move and heap domains, Definition Two fixes both payoff coordinates, and the text and figure in Section Four fix the two-move ordering and the conjecture’s ratio. The anchored clauses cover the two moves, ratio, legality and terminal payoff, role exchange, tie-breaking priority, and the universal ordered-pair equality. Together these specify Conjecture Eleven for the full family and retain both conventions, both payoff coordinates, and all nonnegative heaps. The boundary case proved in Proposition Ten is attributed to the four authors.",
+  "source_digest": "de2a18c709d0c051941abf08956e815a3def76008568d28f1ebcc178f72f4066",
+  "target_id": "proposition"
+}
