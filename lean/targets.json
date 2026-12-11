@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061546-DEFA-EqualTieBreakingOutcomesForConsecutiveRatioSubtractionMoves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S=\\{s_2,s_1\\}$ be any two-move subtraction set with $s_1>s_2>0$. Suppose there is a positive integer $k$ such that $\\frac{s_1}{s_2}=\\frac{k+1}{k}$. For every nonnegative integer heap size $h$, the ordered payoff pairs under the friendly and antagonistic conventions in pure subgame-perfect equilibrium coincide.\n$$o_{\\mathrm{FvF}}(h)=o_{\\mathrm{AvA}}(h).$$",
+          "title": "Bhagat, Kulkarni, Larsson and Murali’s Conjecture Eleven on two-move subtraction games",
+          "value": "The conjecture identifies a family of two-move rulesets for which changing both tie-breaking conventions preserves each player’s equilibrium payoff at every heap size."
+        },
+        "zh": {
+          "statement": "设 $S=\\{s_2,s_1\\}$ 为任意两动作减法集，且 $s_1>s_2>0$。假设存在正整数 $k$，使得 $\\frac{s_1}{s_2}=\\frac{k+1}{k}$。对于每个非负整数堆大小 $h$，双方均友善和双方均对抗时，纯策略子博弈精炼均衡的有序收益对相同。\n$$o_{\\mathrm{FvF}}(h)=o_{\\mathrm{AvA}}(h).$$",
+          "title": "巴加特、库尔卡尼、拉尔松和穆拉利关于两动作减法游戏的猜想十一",
+          "value": "这项猜想指出一族两动作规则集。在这些规则集上，两名玩家同时改变平局处理约定时，每个堆大小下双方各自的均衡收益都保持相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "Section Four, page ten, Conjecture Eleven. Definition Two is on pages four and five.",
+        "path": "README.md",
+        "prior_credit": "Bhagat, Kulkarni, Larsson and Murali proposed the conjecture and defined both tie-breaking conventions. Their Proposition Ten proves equality at the boundary where the larger move is twice the smaller move.",
+        "revision": "080d2e68c566fcecd661bfe66cbd2af7cc0c02f1",
+        "sha256": "de2a18c709d0c051941abf08956e815a3def76008568d28f1ebcc178f72f4066"
+      },
+      "state": "preparing",
+      "target_digest": "b115b626d9c5933d5de8406974b0b8d36c034b960dfe495ed0d296874594cbd8"
+    }
+  }
 }
