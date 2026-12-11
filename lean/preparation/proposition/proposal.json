@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S=\\{s_2,s_1\\}$ be any two-move subtraction set with $s_1>s_2>0$.",
+      "id": "moves",
+      "lean_fragment": "∀ (lowerMove upperMove : Nat), 0 < lowerMove → lowerMove < upperMove →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose there is a positive integer $k$ such that $\\frac{s_1}{s_2}=\\frac{k+1}{k}$.",
+      "id": "ratio",
+      "lean_fragment": "(∃ k : Nat, 0 < k ∧ upperMove * k = lowerMove * (k + 1)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two players alternate moves on a single heap. A legal move removes $s\\in S$ with $s\\le h$ and adds $s$ to the mover’s personal total. The game stops when no move is legal. The outcome is an ordered pair with the mover’s remaining payoff first and the other player’s second. At a terminal heap this pair is $(0,0)$.",
+      "id": "legality-and-terminal",
+      "lean_fragment": "if currentHeap < lowerMove then (0, 0)\n              else if currentHeap < upperMove then candidate lowerMove",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The outcome is an ordered pair with the mover’s remaining payoff first and the other player’s second. At a terminal heap this pair is $(0,0)$. Otherwise, if the outcome at the smaller heap $h-s$ is $(a,b)$ in the next mover’s order, the candidate pair for removing $s$ is $(s+b,a)$.",
+      "id": "role-exchange",
+      "lean_fragment": "let candidate (move : Nat) : Nat × Nat :=\n              let previous := (earlier[currentHeap - move]?).getD (0, 0)\n              (move + previous.2, previous.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The mover maximizes the first coordinate. Among candidates attaining that maximum, the mover maximizes the second coordinate under $\\mathrm{FvF}$ and minimizes it under $\\mathrm{AvA}$. Both players commit to the same tie-breaking convention throughout the game.",
+      "id": "tie-breaking",
+      "lean_fragment": "if upper.1 < lower.1 then lower\n                else if lower.1 < upper.1 then upper\n                else\n                  (lower.1, if friendly then max lower.2 upper.2 else min lower.2 upper.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer heap size $h$, the ordered payoff pairs under the friendly and antagonistic conventions in pure subgame-perfect equilibrium coincide.\n$$o_{\\mathrm{FvF}}(h)=o_{\\mathrm{AvA}}(h).$$",
+      "id": "all-heap-pair-equality",
+      "lean_fragment": "∀ heap : Nat, outcome true heap = outcome false heap",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-080d2e68c566fcecd661bfe66cbd2af7cc0c02f1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the pure subgame-perfect payoff pair by backward recursion on heap size. It formalizes the claimed equality of the two symmetric conventions for every heap at each eligible ruleset.",
+      "credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson and Divya Murali posed Conjecture Eleven in Section Four and gave the outcome recurrence in Definition Two. Their Proposition Ten establishes the conjecture’s boundary case where the larger move is twice the smaller.",
+      "motivation": "Changing both players’ tie-breaking commitments can change equilibrium payoffs in a two-move subtraction game. The conjecture asks whether each player’s payoff is preserved at every heap when the ratio of the larger move to the smaller move is a positive integer’s successor divided by that integer.",
+      "statement": "Let $S=\\{s_2,s_1\\}$ be any two-move subtraction set with $s_1>s_2>0$. Suppose there is a positive integer $k$ such that $\\frac{s_1}{s_2}=\\frac{k+1}{k}$. For every nonnegative integer heap size $h$, the ordered payoff pairs under the friendly and antagonistic conventions in pure subgame-perfect equilibrium coincide.\n$$o_{\\mathrm{FvF}}(h)=o_{\\mathrm{AvA}}(h).$$",
+      "title": "Bhagat, Kulkarni, Larsson and Murali’s Conjecture Eleven on two-move subtraction games"
+    },
+    "zh": {
+      "contribution": "Lean 目标按堆大小向后递推，给出纯策略子博弈精炼均衡的有序收益对，并将猜想表述为每个符合条件的规则集在所有堆上的两种对称约定收益对相等。",
+      "credit": "安贾莉·巴加特、坦迈·库尔卡尼、乌尔班·拉尔松和迪维娅·穆拉利在论文第四节提出猜想十一，并在定义二给出收益递推。他们的命题十证明了较大动作等于较小动作两倍的边界情形。",
+      "motivation": "在两动作减法游戏中，两名玩家同时改变平局处理约定可能改变均衡收益。猜想询问，当较大动作与较小动作之比等于某个正整数的后继与该正整数之比时，双方各自的收益是否在每个堆大小下都保持相同。",
+      "statement": "设 $S=\\{s_2,s_1\\}$ 为任意两动作减法集，且 $s_1>s_2>0$。假设存在正整数 $k$，使得 $\\frac{s_1}{s_2}=\\frac{k+1}{k}$。对于每个非负整数堆大小 $h$，双方均友善和双方均对抗时，纯策略子博弈精炼均衡的有序收益对相同。\n$$o_{\\mathrm{FvF}}(h)=o_{\\mathrm{AvA}}(h).$$",
+      "title": "巴加特、库尔卡尼、拉尔松和穆拉利关于两动作减法游戏的猜想十一"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061546-DEFA-EqualTieBreakingOutcomesForConsecutiveRatioSubtractionMoves",
+  "review_scope": {
+    "boundary_cases": "Zero and all heaps below the smaller move return the zero pair. Equality with an allowed move makes that move legal, and an empty residual heap gives no further payoff. Parameter one remains in the ratio family.",
+    "correspondence": {
+      "conclusion": "Every nonnegative heap gives equal ordered payoff pairs under shared friendly and shared antagonistic tie-breaking.",
+      "correspondence": "The smaller and larger moves are the two Lean natural-number parameters. Positive denominators justify the cross product. Each recursive array entry is the ordered outcome at its heap under the Boolean convention, with true for friendly and false for antagonistic.",
+      "definitions": "Definition Two on pages four and five specifies legal removals, terminal zero payoffs, the role reversal at a smaller heap, and optimal own payoff followed by the selected rule for ties.",
+      "hypotheses": "The two moves are strictly ordered positive integers. The larger-to-smaller ratio is the successor of a positive integer divided by that integer.",
+      "reviewer": "site-review-bkbTpC-KWYVv6J3cRj26ZYZ7o0u75ZI91Q4H5wuDyfw",
+      "scope": "The target is precisely the independently numbered Conjecture Eleven. Proposition Ten covers the overlap at parameter one. Theorem Three gives a coordinatewise bound, Conjecture Twelve concerns the complementary ratios below dominance, and Problem Four asks for a full classification.",
+      "source_statement": "Section Four, page ten, Conjecture Eleven compares the two symmetric pure subgame-perfect equilibrium payoff pairs on every heap in the stated two-move ratio family."
+    },
+    "dependencies": "The Lean target imports Mathlib and uses natural-number arithmetic, finite array recursion, pair equality and numerical extrema. The recurrence computes each heap using only legal moves to earlier heaps.",
+    "domains": "Subtraction sizes and the ratio parameter are positive integers. Heap sizes are nonnegative integers. The payoff pair consists of natural-number future rewards ordered by current mover and other player.",
+    "nonvacuity": "The moves one and two qualify with parameter one. The moves two and three qualify with parameter two and lie strictly below dominance. Both instances admit all nonnegative heaps.",
+    "preparer": "site-publication-080d2e68c566fcecd661bfe66cbd2af7cc0c02f1",
+    "reviewer": "site-review-bkbTpC-KWYVv6J3cRj26ZYZ7o0u75ZI91Q4H5wuDyfw",
+    "source_sha256": "de2a18c709d0c051941abf08956e815a3def76008568d28f1ebcc178f72f4066",
+    "target_digest": "b115b626d9c5933d5de8406974b0b8d36c034b960dfe495ed0d296874594cbd8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anjali Bhagat",
+      "Tanmay Kulkarni",
+      "Urban Larsson",
+      "Divya Murali"
+    ],
+    "locator": "Section Four, page ten, Conjecture Eleven. Definition Two is on pages four and five.",
+    "path": "README.md",
+    "prior_credit": "Bhagat, Kulkarni, Larsson and Murali proposed the conjecture and defined both tie-breaking conventions. Their Proposition Ten proves equality at the boundary where the larger move is twice the smaller move.",
+    "revision": "080d2e68c566fcecd661bfe66cbd2af7cc0c02f1",
+    "sha256": "de2a18c709d0c051941abf08956e815a3def76008568d28f1ebcc178f72f4066"
+  },
+  "source_digest": "de2a18c709d0c051941abf08956e815a3def76008568d28f1ebcc178f72f4066",
+  "sources": {
+    "README.md": {
+      "sha256": "de2a18c709d0c051941abf08956e815a3def76008568d28f1ebcc178f72f4066"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (lowerMove upperMove : Nat), 0 < lowerMove → lowerMove < upperMove →\n    (∃ k : Nat, 0 < k ∧ upperMove * k = lowerMove * (k + 1)) →\n    let outcome (friendly : Bool) (heap : Nat) : Nat × Nat :=\n      let table :=\n        Nat.rec (motive := fun _ => Array (Nat × Nat)) Array.empty\n          (fun currentHeap earlier =>\n            let candidate (move : Nat) : Nat × Nat :=\n              let previous := (earlier[currentHeap - move]?).getD (0, 0)\n              (move + previous.2, previous.1)\n            let payoff :=\n              if currentHeap < lowerMove then (0, 0)\n              else if currentHeap < upperMove then candidate lowerMove\n              else\n                let lower := candidate lowerMove\n                let upper := candidate upperMove\n                if upper.1 < lower.1 then lower\n                else if lower.1 < upper.1 then upper\n                else\n                  (lower.1, if friendly then max lower.2 upper.2 else min lower.2 upper.2)\n            earlier.push payoff)\n          (heap + 1)\n      (table[heap]?).getD (0, 0)\n    ∀ heap : Nat, outcome true heap = outcome false heap\n",
+    "state": "preparing",
+    "target_digest": "b115b626d9c5933d5de8406974b0b8d36c034b960dfe495ed0d296874594cbd8"
+  },
+  "target_id": "proposition"
+}

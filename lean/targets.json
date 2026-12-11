@@ -24,6 +24,30 @@
           "value": "这项猜想指出一族两动作规则集。在这些规则集上，两名玩家同时改变平局处理约定时，每个堆大小下双方各自的均衡收益都保持相同。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and all heaps below the smaller move return the zero pair. Equality with an allowed move makes that move legal, and an empty residual heap gives no further payoff. Parameter one remains in the ratio family.",
+        "correspondence": {
+          "conclusion": "Every nonnegative heap gives equal ordered payoff pairs under shared friendly and shared antagonistic tie-breaking.",
+          "correspondence": "The smaller and larger moves are the two Lean natural-number parameters. Positive denominators justify the cross product. Each recursive array entry is the ordered outcome at its heap under the Boolean convention, with true for friendly and false for antagonistic.",
+          "definitions": "Definition Two on pages four and five specifies legal removals, terminal zero payoffs, the role reversal at a smaller heap, and optimal own payoff followed by the selected rule for ties.",
+          "hypotheses": "The two moves are strictly ordered positive integers. The larger-to-smaller ratio is the successor of a positive integer divided by that integer.",
+          "reviewer": "site-review-bkbTpC-KWYVv6J3cRj26ZYZ7o0u75ZI91Q4H5wuDyfw",
+          "scope": "The target is precisely the independently numbered Conjecture Eleven. Proposition Ten covers the overlap at parameter one. Theorem Three gives a coordinatewise bound, Conjecture Twelve concerns the complementary ratios below dominance, and Problem Four asks for a full classification.",
+          "source_statement": "Section Four, page ten, Conjecture Eleven compares the two symmetric pure subgame-perfect equilibrium payoff pairs on every heap in the stated two-move ratio family."
+        },
+        "dependencies": "The Lean target imports Mathlib and uses natural-number arithmetic, finite array recursion, pair equality and numerical extrema. The recurrence computes each heap using only legal moves to earlier heaps.",
+        "domains": "Subtraction sizes and the ratio parameter are positive integers. Heap sizes are nonnegative integers. The payoff pair consists of natural-number future rewards ordered by current mover and other player.",
+        "evidence": {
+          "audit_sha256": "d6caf14186bab6f34456f971a41d78694ef9b6371e7771a873a9dde95cadf017",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6f76f746afbe7e20abfa72216f95191e3c2ad3e5131b98f537b197301743f00e"
+        },
+        "nonvacuity": "The moves one and two qualify with parameter one. The moves two and three qualify with parameter two and lie strictly below dominance. Both instances admit all nonnegative heaps.",
+        "preparer": "site-publication-080d2e68c566fcecd661bfe66cbd2af7cc0c02f1",
+        "reviewer": "site-review-bkbTpC-KWYVv6J3cRj26ZYZ7o0u75ZI91Q4H5wuDyfw",
+        "source_sha256": "de2a18c709d0c051941abf08956e815a3def76008568d28f1ebcc178f72f4066",
+        "target_digest": "b115b626d9c5933d5de8406974b0b8d36c034b960dfe495ed0d296874594cbd8"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "080d2e68c566fcecd661bfe66cbd2af7cc0c02f1",
         "sha256": "de2a18c709d0c051941abf08956e815a3def76008568d28f1ebcc178f72f4066"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b115b626d9c5933d5de8406974b0b8d36c034b960dfe495ed0d296874594cbd8"
     }
   }
